@@ -1,3 +1,5 @@
+> **This fork adds an enhanced web player** (本分支额外提供了一个增强版 Web 播放器): see [examples/claudeai-modern-web-music-player](examples/claudeai-modern-web-music-player/README.md) or double-click `启动网页面板.bat`.
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/CharlesPikachu/musicdl/master/docs/logo.png" width="600" alt="musicdl logo" />
   <br />
