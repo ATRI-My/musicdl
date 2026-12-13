@@ -85,7 +85,7 @@ Credentials are written only to `cookies.json` on this machine, never returned b
 - Click the ♥ on any result to save it; click again to remove. The **♥ 收藏** button in the top bar opens the favorites drawer.
 - Favorites are stored in `favorites.json` on the server (git-ignored) and survive restarts.
 - The same song favorited from different sources is merged into one entry; the drawer shows source badges. Merging is heuristic (normalised song name + first artist), so different versions may merge and same-name different songs may stay separate.
-- Playing a favorite re-resolves it by searching the recorded sources (`last_source` first), matching by identifier/name/artist/duration. New favorites remember the original search keyword; older or very long titles also fall back to BV/ID and core title fragments. No direct URLs or audio are stored, so links never expire — but re-resolution takes a few seconds and can fail if the source is unavailable.
+- Playing a favorite re-resolves it by searching the recorded sources (`last_source` first), matching by identifier/name/artist/duration. New favorites remember the original search keyword; older or very long titles also fall back to BV/ID and core title fragments. No direct audio URLs or audio files are stored, so audio links never expire — but re-resolution takes a few seconds and can fail if the source is unavailable.
 - The drawer shows the **resolution keyword**; click 编辑 to override it, or 重搜 to run a fresh search with that keyword/song name. A successful resolve backfills a working keyword for next time.
 - Fallbacks use only the sources recorded with that favorite; there is no global search fallback.
 - Playing a favorite appends it to the current queue; there is no “play all” yet.
@@ -144,6 +144,7 @@ For member-quality audio, use the **登录** panel or write `cookies.json` direc
 | GET | `/api/file/<id>` | Save a completed download. |
 | GET | `/api/sources` | Full source catalog + capability flags. |
 | GET | `/api/credentials` | Credential-capable sources and status. |
+| GET | `/api/cookies-status` | Whether each source has a saved credential. |
 | POST | `/api/credentials` | Save/clear a credential. |
 | POST | `/api/credentials/test` | Build a source and run a tiny search. |
 | POST | `/api/reload-cookies` | Re-read `cookies.json` and rebuild clients. |
