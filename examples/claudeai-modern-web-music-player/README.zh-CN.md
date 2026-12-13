@@ -117,6 +117,16 @@ python app.py
 
 > ⚠️ 需要能正常访问各音乐平台的网络环境。本工具仅供学习研究，请尊重版权与各平台条款。
 
+## Windows 便携版
+
+如果对方没有 Python，可以构建便携 ZIP：
+
+```bash
+python portable/build_windows.py
+```
+
+输出 `dist/Soundtrack-Portable-v1.zip`。内置 Python 3.12.1、锁定依赖和 Node（nodejs-wheel）；对方解压后双击 `启动 Soundtrack.bat` 即可。运行时数据在 `data/` 下。详见 [portable/README.md](../../portable/README.md)。
+
 ## 调整
 
 配置分两处：`app.py`（常量/环境变量）和 `sources.py`（客户端目录）：
@@ -127,7 +137,8 @@ python app.py
 - `MAX_TRACKS`（`MUSICDL_MAX_TRACKS`，默认 1000）—— 内存中已解析曲目的上限。
 - `MAX_DOWNLOADS`（`MUSICDL_MAX_DOWNLOADS`，默认 300）—— 内存中下载记录的上限。
 - `MAX_FAVORITES`（`MUSICDL_MAX_FAVORITES`，默认 2000）—— 收藏数量上限。
-- `COOKIES_FILE` / `FAVORITES_FILE` —— `app.py` 同目录下的 `cookies.json`、`favorites.json`。
+- `MUSICDL_DATA_DIR` —— 运行时数据根目录（Cookie、收藏、下载、musicdl 工作目录）；默认是 app 目录，便携版设为 `data/`。
+- `COOKIES_FILE` / `FAVORITES_FILE` —— `MUSICDL_DATA_DIR` 下的 `cookies.json`、`favorites.json`（默认与 `app.py` 同目录）。
 
 如需会员音质，用「登录」面板或直接编辑 `cookies.json`（见上方“登录 / 凭据”）。
 
@@ -157,6 +168,8 @@ python app.py
 | GET | `/api/health` | 版本、音源数与限制。 |
 
 ## 数据文件与隐私
+
+设置 `MUSICDL_DATA_DIR` 可以把所有运行时文件移走（便携版使用 `data/`）；默认在 `app.py` 同目录。
 
 | 文件 / 目录 | 用途 | Git |
 |---|---|---|
@@ -197,4 +210,4 @@ README.zh-CN.md    本文件
 
 基于 [CharlesPikachu/musicdl](https://github.com/CharlesPikachu/musicdl) 构建。所有搜索与音频解析逻辑均来自 musicdl；本项目在其之上提供了流式 Web 界面、播放器、收藏与下载体验。
 
-musicdl 使用 **PolyForm Noncommercial License 1.0.0** —— 见仓库根目录 [LICENSE](../../LICENSE)。本示例沿用同一许可证，**禁止商业使用**。仅供学习研究，请尊重版权与各平台条款。
+musicdl 使用 **PolyForm Noncommercial License 1.0.0** —— 见仓库根目录 [LICENSE](https://github.com/CharlesPikachu/musicdl/blob/master/LICENSE)。本示例沿用同一许可证，**禁止商业使用**。仅供学习研究，请尊重版权与各平台条款。

@@ -4,6 +4,8 @@
 >
 > **Windows:** double-click `启动网页面板.bat` · **Guide:** [English](examples/claudeai-modern-web-music-player/README.md) · [简体中文](examples/claudeai-modern-web-music-player/README.zh-CN.md)
 >
+> **Portable Windows build (no Python for recipients):** `python portable/build_windows.py` → `dist/Soundtrack-Portable-v1.zip`.
+>
 > The upstream musicdl documentation follows below.
 
 ---

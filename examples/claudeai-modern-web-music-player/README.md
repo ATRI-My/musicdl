@@ -117,6 +117,16 @@ Downloaded files are saved under `downloads/<source>/`. If dependency installati
 
 > ⚠️ You need a network environment that can reach the music platforms. For learning and research only — please respect copyright and each platform's terms of service.
 
+## Portable Windows build
+
+Need to hand this to a Windows user who does not have Python? Build the portable ZIP:
+
+```bash
+python portable/build_windows.py
+```
+
+Output: `dist/Soundtrack-Portable-v1.zip`. It bundles Python 3.12.1, the pinned dependencies and Node via `nodejs-wheel`; recipients unzip it and double-click `启动 Soundtrack.bat`. Runtime data lives in `data/` next to the app. See [portable/README.md](../../portable/README.md) for details.
+
 ## Configuration
 
 Configuration lives in `app.py` (constants/environment variables) and `sources.py` (the client catalog):
@@ -127,7 +137,8 @@ Configuration lives in `app.py` (constants/environment variables) and `sources.p
 - `MAX_TRACKS` (`MUSICDL_MAX_TRACKS`, default 1000) — in-memory resolved-track cap.
 - `MAX_DOWNLOADS` (`MUSICDL_MAX_DOWNLOADS`, default 300) — in-memory download-record cap.
 - `MAX_FAVORITES` (`MUSICDL_MAX_FAVORITES`, default 2000) — favorites cap.
-- `COOKIES_FILE` / `FAVORITES_FILE` — `cookies.json` and `favorites.json` next to `app.py`.
+- `MUSICDL_DATA_DIR` — runtime data root for cookies, favorites, downloads and musicdl work dirs; defaults to the app folder. The portable build sets it to `data/`.
+- `COOKIES_FILE` / `FAVORITES_FILE` — `cookies.json` and `favorites.json` under `MUSICDL_DATA_DIR` (default: next to `app.py`).
 
 For member-quality audio, use the **登录** panel or write `cookies.json` directly (see *Login / credentials* above).
 
@@ -157,6 +168,8 @@ For member-quality audio, use the **登录** panel or write `cookies.json` direc
 | GET | `/api/health` | Version, source count and limits. |
 
 ## Data files & privacy
+
+Set `MUSICDL_DATA_DIR` to move all runtime files (the portable build uses `data/`). By default they live next to `app.py`.
 
 | File / directory | Purpose | Git |
 |---|---|---|
@@ -197,4 +210,4 @@ README.zh-CN.md    简体中文说明
 
 Built on [CharlesPikachu/musicdl](https://github.com/CharlesPikachu/musicdl). All search and audio-resolution logic comes from musicdl; this project adds the streaming web UI, player, favorites and download experience.
 
-musicdl is released under the **PolyForm Noncommercial License 1.0.0** — see the repository root [LICENSE](../../LICENSE). This example follows the same license; commercial use is not permitted. Use it for learning and research only and respect copyright and each platform's terms of service.
+musicdl is released under the **PolyForm Noncommercial License 1.0.0** — see the repository root [LICENSE](https://github.com/CharlesPikachu/musicdl/blob/master/LICENSE). This example follows the same license; commercial use is not permitted. Use it for learning and research only and respect copyright and each platform's terms of service.

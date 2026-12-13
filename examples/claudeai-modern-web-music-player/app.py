@@ -75,9 +75,15 @@ from favorites import (
 # ---------------------------------------------------------------------------
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(HERE, 'static')
-DOWNLOAD_DIR = os.path.join(HERE, 'downloads')
+# Runtime data (cookies, favorites, downloads, musicdl work dirs) can be moved
+# outside the app folder with MUSICDL_DATA_DIR; the portable build uses this so
+# updating app/ never touches user data.
+DATA_DIR = os.path.abspath(os.environ.get('MUSICDL_DATA_DIR') or HERE)
+os.makedirs(DATA_DIR, exist_ok=True)
+DOWNLOAD_DIR = os.path.join(DATA_DIR, 'downloads')
 os.makedirs(DOWNLOAD_DIR, exist_ok=True)
-FAVORITES_FILE = os.path.join(HERE, 'favorites.json')
+FAVORITES_FILE = os.path.join(DATA_DIR, 'favorites.json')
+COOKIES_FILE = os.path.join(DATA_DIR, 'cookies.json')
 MAX_FAVORITES = int(os.environ.get('MUSICDL_MAX_FAVORITES', '2000'))
 
 # The full catalog of clients and which of them this web player can actually
@@ -99,7 +105,6 @@ RESULT_EXT_TO_MIME = {
 # Optional per-source cookies for logged-in / VIP quality. Format (cookies.json):
 #   { "QQMusicClient": "a=b; c=d", "MiguMusicClient": {"k": "v"} }
 # A string (or a plain key/value dict) is applied to both search and download.
-COOKIES_FILE = os.path.join(HERE, 'cookies.json')
 KNOWN_CFG_KEYS = {
     'default_search_cookies', 'default_download_cookies', 'default_parse_cookies',
     'search_size_per_source', 'work_dir', 'auto_set_proxies', 'max_retries',
@@ -150,6 +155,9 @@ class ClientManager:
         cookie_cfg = load_cookies_cfg()
         entry = {'search_size_per_source': SEARCH_SIZE_PER_SOURCE, 'disable_print': True}
         entry.update(cookie_cfg.get(source, {}))
+        # Keep musicdl runtime work dirs inside the app's data directory too.
+        entry['work_dir'] = os.path.join(DATA_DIR, 'musicdl_outputs')
+        os.makedirs(entry['work_dir'], exist_ok=True)
         mc = musicdl.MusicClient(music_sources=[source],
                                  init_music_clients_cfg={source: entry})
         return mc.music_clients[source]
