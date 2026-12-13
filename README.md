@@ -948,12 +948,11 @@ If you use this project in your research, please cite the repository.
 
 # ☕ Appreciation (赞赏 / 打赏)
 
-| WeChat Appreciation QR Code (微信赞赏码)                                                                                       | Alipay Appreciation QR Code (支付宝赞赏码)                                                                                     |
-| :--------:                                                                                                                     | :----------:                                                                                                                   |
-| <img src="https://raw.githubusercontent.com/CharlesPikachu/musicdl/master/.github/pictures/wechat_reward.jpg" width="260" />   | <img src="https://raw.githubusercontent.com/CharlesPikachu/musicdl/master/.github/pictures/alipay_reward.png" width="260" />   |
+This fork only adds the enhanced web player. The original musicdl appreciation/donation channels, WeChat official account and other community links belong to its author, **CharlesPikachu**.
 
+Please support the original project:
 
-# 📢 WeChat Official Account (微信公众号):
+- Repository: https://github.com/CharlesPikachu/musicdl
+- Documentation: https://musicdl.readthedocs.io/
 
-Charles的皮卡丘 (*Charles_pikachu*)  
-![img](https://raw.githubusercontent.com/CharlesPikachu/musicdl/master/docs/pikachu.jpg)
+> 本分支仅新增 Web 播放器；赞赏/打赏、微信公众号等社区入口属于原作者 CharlesPikachu，请支持原项目。
