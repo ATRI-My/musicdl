@@ -102,3 +102,12 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# local music player cookies (sensitive - never commit)
+examples/claudeai-modern-web-music-player/cookies.json
+
+# local favorites data
+examples/claudeai-modern-web-music-player/favorites.json
+
+# local musicdl run artifacts
+musicdl_outputs/
